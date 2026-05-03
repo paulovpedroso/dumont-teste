@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dumont</title>
+  <meta name="description" content="Notas sobre tecnologia, cultura e o que conecta as duas. Por Paulo.">
+  <meta property="og:title" content="Dumont">
+  <meta property="og:description" content="Notas sobre tecnologia, cultura e o que conecta as duas.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #F5F0E8;
+      --cream-deep: #EFE8DA;
+      --ink: #0F1419;
+      --oxblood: #6B2737;
+      --brass: #B08D57;
+      --muted: #5C5048;
+      --hairline: rgba(15, 20, 25, 0.12);
+      --hairline-strong: rgba(15, 20, 25, 0.2);
+
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(11, 20, 30, 0.022) 1px, transparent 1px);
+      background-size: 4px 4px;
+      color: var(--ink);
+      font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      font-size: 18px;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 4.5rem 1.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Spotlight cursor effect */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(
+        circle 480px at var(--mouse-x) var(--mouse-y),
+        rgba(176, 141, 87, 0.10),
+        transparent 60%
+      );
+      transition: background 0.1s linear;
+    }
+
+    main {
+      max-width: 580px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ---------- Hero wordmark ---------- */
+    .wordmark {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(5rem, 14vw, 9rem);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      font-variation-settings: 'opsz' 144, 'wght' 600, 'SOFT' 50;
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      animation: rise 0.9s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      will-change: font-variation-settings;
+      cursor: default;
+      user-select: none;
+    }
+
+    /* ---------- Manifesto line ---------- */
+    .manifesto {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1rem, 2.4vw, 1.125rem);
+      color: var(--oxblood);
+      font-variation-settings: 'opsz' 14;
+      max-width: 30rem;
+      line-height: 1.5;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: rise 0.9s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    /* ---------- Asterism divider ---------- */
+    .divider {
+      color: var(--brass);
+      font-size: 1rem;
+      letter-spacing: 0.4em;
+      margin: 0 0 2.25rem;
+      opacity: 0;
+      animation: fade 0.9s 0.5s forwards;
+      user-select: none;
+    }
+
+    /* ---------- Bio ---------- */
+    .bio {
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      color: var(--ink);
+      max-width: 30rem;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: rise 0.9s 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    .bio p + p {
+      margin-top: 0.9rem;
+    }
+
+    /* ---------- Newsletter CTA (magnetic) ---------- */
+    .cta-wrapper {
+      width: 100%;
+      max-width: 28rem;
+      margin-bottom: 4.5rem;
+      opacity: 0;
+      animation: rise 0.9s 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    .cta {
+      display: block;
+      width: 100%;
+      padding: 1.5rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      text-decoration: none;
+      text-align: left;
+      transform: translate(var(--mx, 0), var(--my, 0));
+      transition:
+        transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+        background-color 0.3s ease,
+        color 0.3s ease;
+    }
+
+    .cta:hover, .cta:focus-visible {
+      background-color: var(--ink);
+      color: var(--cream);
+      outline: none;
+    }
+
+    .cta:hover .cta-label, .cta:focus-visible .cta-label {
+      color: var(--brass);
+    }
+
+    .cta:hover .cta-arrow, .cta:focus-visible .cta-arrow {
+      transform: translateX(6px);
+    }
+
+    .cta-label {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--brass);
+      display: block;
+      margin-bottom: 0.5rem;
+      transition: color 0.3s ease;
+    }
+
+    .cta-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 500;
+      font-size: 1.4rem;
+      font-variation-settings: 'opsz' 24;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      line-height: 1.2;
+    }
+
+    .cta-arrow {
+      display: inline-block;
+      transition: transform 0.3s ease;
+      font-size: 1.1rem;
+      font-weight: 400;
+    }
+
+    /* ---------- Section eyebrow ---------- */
+    .eyebrow {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--brass);
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ---------- Pillars ---------- */
+    .pillars {
+      width: 100%;
+      max-width: 32rem;
+      margin-bottom: 4.5rem;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      text-align: left;
+    }
+
+    .pillar {
+      padding: 1.25rem 0.5rem 1rem;
+      border-top: 1px solid var(--hairline-strong);
+      transition: border-color 0.3s ease;
+    }
+
+    .pillar:hover {
+      border-top-color: var(--oxblood);
+    }
+
+    .pillar-num {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-size: 0.75rem;
+      color: var(--brass);
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .pillar-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 500;
+      font-size: 1.25rem;
+      font-variation-settings: 'opsz' 24;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+      transition: color 0.3s ease;
+    }
+
+    .pillar:hover .pillar-name {
+      color: var(--oxblood);
+    }
+
+    .pillar-desc {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* ---------- Em rotação (vinyl) ---------- */
+    .rotation {
+      width: 100%;
+      max-width: 32rem;
+      margin-bottom: 4.5rem;
+    }
+
+    .rotation-card {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      border: 1px solid var(--hairline);
+      background: var(--cream-deep);
+      text-align: left;
+    }
+
+    .rotation-disc {
+      flex-shrink: 0;
+      width: 96px;
+      height: 96px;
+    }
+
+    .rotation-disc svg {
+      width: 100%;
+      height: 100%;
+      animation: spin 8s linear infinite;
+      transform-origin: center;
+    }
+
+    .rotation-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .rotation-eyebrow {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brass);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .rotation-album {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 1.25rem;
+      font-variation-settings: 'opsz' 24;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 0.15rem;
+    }
+
+    .rotation-artist {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .rotation-link {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.85rem;
+      color: var(--oxblood);
+      text-decoration: none;
+      border-bottom: 1px solid var(--hairline-strong);
+      padding-bottom: 1px;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .rotation-link:hover {
+      color: var(--brass);
+      border-bottom-color: var(--brass);
+    }
+
+    /* ---------- Quote ---------- */
+    .quote {
+      max-width: 32rem;
+      margin-bottom: 4.5rem;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    .quote-text {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.05rem, 2.6vw, 1.25rem);
+      line-height: 1.55;
+      color: var(--ink);
+      font-variation-settings: 'opsz' 24;
+      margin-bottom: 1.25rem;
+    }
+
+    .quote-text::before { content: '\201C'; color: var(--brass); margin-right: 0.05em; }
+    .quote-text::after { content: '\201D'; color: var(--brass); margin-left: 0.05em; }
+
+    .quote-cite {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-style: normal;
+      font-size: 0.8125rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ---------- Links section ---------- */
+    .links {
+      width: 100%;
+      max-width: 28rem;
+      list-style: none;
+      margin-bottom: 4rem;
+    }
+
+    .links li {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .links li:first-child {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .links a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.05rem 0.25rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.125rem;
+      font-weight: 400;
+      font-variation-settings: 'opsz' 18;
+      transition: color 0.25s ease, padding-left 0.25s ease;
+    }
+
+    .links a:hover, .links a:focus-visible {
+      color: var(--oxblood);
+      padding-left: 0.75rem;
+      outline: none;
+    }
+
+    .links .arrow {
+      color: var(--brass);
+      font-size: 0.95rem;
+      transition: transform 0.25s ease;
+    }
+
+    .links a:hover .arrow, .links a:focus-visible .arrow {
+      transform: translateX(4px);
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      margin-top: 1rem;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.8125rem;
+      color: var(--muted);
+      text-align: center;
+      letter-spacing: 0.04em;
+      line-height: 1.7;
+    }
+
+    footer .footer-mark {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      color: var(--oxblood);
+      margin: 0 0.4em;
+    }
+
+    footer .roman {
+      letter-spacing: 0.12em;
+    }
+
+    footer .time {
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    /* ---------- Reveal on scroll ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- Animations ---------- */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fade {
+      to { opacity: 1; }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 600px) {
+      .pillars-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .pillar {
+        padding: 1rem 0;
+      }
+      .pillar:first-child {
+        border-top: 1px solid var(--hairline-strong);
+      }
+      .pillar:not(:last-child) {
+        border-bottom: 1px solid var(--hairline);
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 3rem 1.25rem 2rem;
+      }
+      .cta {
+        padding: 1.25rem 1.25rem;
+      }
+      .cta-title {
+        font-size: 1.2rem;
+      }
+      .rotation-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem 1rem;
+      }
+      .rotation-disc {
+        width: 110px;
+        height: 110px;
+      }
+    }
+
+    /* ---------- Reduced motion ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .wordmark, .manifesto, .divider, .bio, .cta-wrapper, footer {
+        opacity: 1;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+      .rotation-disc svg {
+        animation: none;
+      }
+      body::before {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="wordmark">Dumont</h1>
+
+    <p class="manifesto">Notas sobre tecnologia, cultura e o que conecta as duas.</p>
+
+    <div class="divider" aria-hidden="true">⁂</div>
+
+    <div class="bio">
+      <p>Por Paulo &mdash; estrategista conversacional. Escreve toda ter&ccedil;a sobre IA, design de jornadas e a cultura que d&aacute; sentido a tudo.</p>
+      <p>Mineiro em S&atilde;o Paulo.</p>
+    </div>
+
+    <div class="cta-wrapper">
+      <a class="cta" href="https://dumont.substack.com" target="_blank" rel="noopener">
+        <span class="cta-label">A newsletter</span>
+        <span class="cta-title">
+          <span>Assine, &eacute; gratuito</span>
+          <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+        </span>
+      </a>
+    </div>
+
+    <!-- Pilares editoriais -->
+    <section class="pillars reveal">
+      <p class="eyebrow">Sobre o que escrevo</p>
+      <div class="pillars-grid">
+        <div class="pillar">
+          <span class="pillar-num">i.</span>
+          <h3 class="pillar-name">Conversas</h3>
+          <p class="pillar-desc">IA, design de jornadas, automa&ccedil;&atilde;o.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">ii.</span>
+          <h3 class="pillar-name">Of&iacute;cio</h3>
+          <p class="pillar-desc">A ponte entre cultura e como construímos.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">iii.</span>
+          <h3 class="pillar-name">Bossa</h3>
+          <p class="pillar-desc">M&uacute;sica, arte, hist&oacute;ria &mdash; pelo prazer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Em rotação -->
+    <section class="rotation reveal">
+      <p class="eyebrow">Em rota&ccedil;&atilde;o</p>
+      <div class="rotation-card">
+        <div class="rotation-disc" aria-hidden="true">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Disco -->
+            <circle cx="50" cy="50" r="49" fill="#0F1419"/>
+            <!-- Sulcos -->
+            <circle cx="50" cy="50" r="44" fill="none" stroke="#1f2731" stroke-width="0.4"/>
+            <circle cx="50" cy="50" r="39" fill="none" stroke="#1f2731" stroke-width="0.4"/>
+            <circle cx="50" cy="50" r="34" fill="none" stroke="#1f2731" stroke-width="0.4"/>
+            <circle cx="50" cy="50" r="29" fill="none" stroke="#1f2731" stroke-width="0.4"/>
+            <circle cx="50" cy="50" r="24" fill="none" stroke="#1f2731" stroke-width="0.4"/>
+            <!-- Reflexo sutil -->
+            <circle cx="50" cy="50" r="49" fill="url(#shine)" opacity="0.25"/>
+            <!-- Etiqueta -->
+            <circle cx="50" cy="50" r="18" fill="#6B2737"/>
+            <!-- Texto na etiqueta -->
+            <text x="50" y="46" text-anchor="middle" fill="#B08D57"
+                  font-family="serif" font-style="italic" font-size="3.5" letter-spacing="0.5">DUMONT</text>
+            <text x="50" y="56" text-anchor="middle" fill="#B08D57"
+                  font-family="serif" font-size="2.6" letter-spacing="0.8">MMXXVI</text>
+            <!-- Furo central -->
+            <circle cx="50" cy="50" r="1.4" fill="#F5F0E8"/>
+            <defs>
+              <radialGradient id="shine" cx="35%" cy="35%" r="55%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.4"/>
+                <stop offset="60%" stop-color="#ffffff" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="rotation-info">
+          <span class="rotation-eyebrow">Esta semana</span>
+          <p class="rotation-album">Expensive Shit</p>
+          <p class="rotation-artist">Fela Kuti, 1975</p>
+          <a class="rotation-link" href="https://open.spotify.com/album/3YQfUjvaYIAQAoIfjBPuwT" target="_blank" rel="noopener">
+            Ouvir &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Citação -->
+    <blockquote class="quote reveal">
+      <p class="quote-text">Inventar &eacute; imaginar o que ningu&eacute;m pensou; &eacute; acreditar no que ningu&eacute;m jurou; &eacute; arriscar o que ningu&eacute;m ousou; &eacute; realizar o que ningu&eacute;m tentou.</p>
+      <cite class="quote-cite">Alberto Santos Dumont</cite>
+    </blockquote>
+
+    <!-- Links externos -->
+    <p class="eyebrow">Em outros lugares</p>
+    <ul class="links">
+      <li>
+        <a href="https://www.linkedin.com/in/SEU-USUARIO" target="_blank" rel="noopener">
+          <span>LinkedIn</span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://instagram.com/SEU-USUARIO" target="_blank" rel="noopener">
+          <span>Instagram</span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
+      <li>
+        <a href="mailto:contato@dumont.com.br">
+          <span>Email</span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
+    </ul>
+
+    <footer>
+      Belo Horizonte <span class="footer-mark">&harr;</span> S&atilde;o Paulo
+      &middot;
+      <span class="time">--:--</span>
+      &middot;
+      <span class="roman">MMXXVI</span>
+    </footer>
+  </main>
+
+  <script>
+    (function() {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const wordmark = document.querySelector('.wordmark');
+      const cta = document.querySelector('.cta');
+      const root = document.documentElement;
+
+      // ---------- Mouse tracking: spotlight + variable font wordmark ----------
+      let mouseX = window.innerWidth / 2;
+      let mouseY = window.innerHeight / 2;
+      let pendingFrame = null;
+
+      function applyMouseEffects() {
+        // Spotlight
+        root.style.setProperty('--mouse-x', mouseX + 'px');
+        root.style.setProperty('--mouse-y', mouseY + 'px');
+
+        // Wordmark variable axes
+        const xRatio = mouseX / window.innerWidth;
+        const yRatio = mouseY / window.innerHeight;
+        const wght = Math.round(450 + xRatio * 350); // 450-800
+        const soft = Math.round(yRatio * 100);       // 0-100
+        wordmark.style.fontVariationSettings = "'opsz' 144, 'wght' " + wght + ", 'SOFT' " + soft;
+
+        pendingFrame = null;
+      }
+
+      if (!prefersReducedMotion) {
+        window.addEventListener('mousemove', function(e) {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          if (pendingFrame === null) {
+            pendingFrame = requestAnimationFrame(applyMouseEffects);
+          }
+        }, { passive: true });
+      }
+
+      // ---------- Magnetic CTA ----------
+      if (!prefersReducedMotion && cta) {
+        cta.addEventListener('mousemove', function(e) {
+          const rect = cta.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          cta.style.setProperty('--mx', (x * 0.12) + 'px');
+          cta.style.setProperty('--my', (y * 0.12) + 'px');
+        });
+        cta.addEventListener('mouseleave', function() {
+          cta.style.setProperty('--mx', '0px');
+          cta.style.setProperty('--my', '0px');
+        });
+      }
+
+      // ---------- Scroll reveal ----------
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach(function(el) { observer.observe(el); });
+      } else {
+        reveals.forEach(function(el) { el.classList.add('is-visible'); });
+      }
+
+      // ---------- São Paulo time ----------
+      const timeEl = document.querySelector('.time');
+      function updateTime() {
+        if (!timeEl) return;
+        const now = new Date();
+        try {
+          timeEl.textContent = now.toLocaleTimeString('pt-BR', {
+            timeZone: 'America/Sao_Paulo',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          });
+        } catch (e) {
+          // Fallback
+          const h = String(now.getUTCHours() - 3).padStart(2, '0');
+          const m = String(now.getUTCMinutes()).padStart(2, '0');
+          timeEl.textContent = h + ':' + m;
+        }
+      }
+      updateTime();
+      setInterval(updateTime, 30000);
+    })();
+  </script>
+</body>
+</html>
